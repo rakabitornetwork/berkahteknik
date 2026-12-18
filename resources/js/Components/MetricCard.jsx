@@ -58,6 +58,25 @@ export default function MetricCard({
                 </>
             )}
 
+            {React.isValidElement(icon) && (
+                <span
+                    aria-hidden
+                    className="metric-card-watermark"
+                    style={{
+                        position: 'absolute',
+                        right: '-0.5rem',
+                        bottom: '-0.9rem',
+                        display: 'flex',
+                        color: isFilled ? '#fff' : accentColor,
+                        opacity: isFilled ? 0.16 : 0.09,
+                        transform: 'rotate(-12deg)',
+                        pointerEvents: 'none',
+                    }}
+                >
+                    {React.cloneElement(icon, { size: 96, strokeWidth: 1.5 })}
+                </span>
+            )}
+
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', position: 'relative' }}>
                 <h3
                     style={{
